@@ -1,0 +1,142 @@
+{
+  "name": "bye-comments",
+  "displayName": "Bye Comments",
+  "description": "Intelligently removes all comments from source code files across 20+ programming languages while preserving string literals and code functionality.",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.103.0"
+  },
+  "categories": [
+    "Formatters",
+    "Other"
+  ],
+  "keywords": [
+    "comments",
+    "remove",
+    "clean",
+    "format",
+    "code",
+    "javascript",
+    "typescript",
+    "python",
+    "java",
+    "c++",
+    "multilanguage"
+  ],
+  "activationEvents": [],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "bye-comments.removeComments",
+        "title": "Remove All Comments",
+        "category": "Bye Comments"
+      },
+      {
+        "command": "bye-comments.previewRemoval",
+        "title": "Preview Comment Removal",
+        "category": "Bye Comments"
+      },
+      {
+        "command": "bye-comments.removeCommentsKeepDocs",
+        "title": "Remove Comments (Keep Documentation)",
+        "category": "Bye Comments"
+      },
+      {
+        "command": "bye-comments.quickRemoveComments",
+        "title": "Quick Remove Comments from Current File",
+        "category": "Bye Comments"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "bye-comments.removeComments",
+          "when": "editorHasSelection || editorIsOpen",
+          "group": "1_modification"
+        },
+        {
+          "command": "bye-comments.previewRemoval",
+          "when": "editorIsOpen",
+          "group": "1_modification"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "bye-comments.removeComments",
+          "group": "7_modification"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Bye Comments",
+      "properties": {
+        "bye-comments.preserveDocumentation": {
+          "type": "boolean",
+          "default": true,
+          "description": "Preserve JSDoc, docstrings, and other documentation comments"
+        },
+        "bye-comments.preserveDirectives": {
+          "type": "boolean",
+          "default": true,
+          "description": "Preserve pragma directives and compiler instructions"
+        },
+        "bye-comments.preserveShebang": {
+          "type": "boolean",
+          "default": true,
+          "description": "Always preserve shebang lines"
+        },
+        "bye-comments.excludePatterns": {
+          "type": "array",
+          "default": ["node_modules", ".git", "dist", "out", ".vscode-test"],
+          "description": "Patterns to exclude when processing folders"
+        },
+        "bye-comments.supportedLanguages": {
+          "type": "array",
+          "default": [],
+          "description": "Languages to process (empty = all supported)"
+        },
+        "bye-comments.showPreviewBeforeRemoval": {
+          "type": "boolean",
+          "default": false,
+          "description": "Always show preview before removing comments"
+        },
+        "bye-comments.preserveLineNumbers": {
+          "type": "boolean",
+          "default": true,
+          "description": "Maintain original line numbers by replacing with empty lines"
+        },
+        "bye-comments.autoDetectLanguage": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically detect file language from extension and content"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "pnpm run package",
+    "compile": "webpack",
+    "watch": "webpack --watch",
+    "package": "webpack --mode production --devtool hidden-source-map",
+    "compile-tests": "tsc -p . --outDir out",
+    "watch-tests": "tsc -p . -w --outDir out",
+    "pretest": "pnpm run compile-tests && pnpm run compile && pnpm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.103.0",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "20.x",
+    "@typescript-eslint/eslint-plugin": "^8.31.1",
+    "@typescript-eslint/parser": "^8.31.1",
+    "eslint": "^9.25.1",
+    "typescript": "^5.8.3",
+    "ts-loader": "^9.5.2",
+    "webpack": "^5.99.7",
+    "webpack-cli": "^6.0.1",
+    "@vscode/test-cli": "^0.0.11",
+    "@vscode/test-electron": "^2.5.2"
+  }
+}

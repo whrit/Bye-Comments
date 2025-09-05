@@ -1,0 +1,22 @@
+{
+  "developer_name": "BW",
+  "trigger_phrases": [
+    "make it so",
+    "run that",
+    "go ahead",
+    "yert",
+    "Please implement",
+    "Implement",
+    "Create the following"
+  ],
+  "blocked_tools": [
+    "NotebookEdit"
+  ],
+  "task_detection": {
+    "enabled": true
+  },
+  "branch_enforcement": {
+    "enabled": true
+  },
+  "api_mode": false
+}
